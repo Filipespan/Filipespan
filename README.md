@@ -1,11 +1,12 @@
 <p><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end developer"></p>
 
-I build sites and web apps with **Next.js, React and TypeScript**, from the first layout to the deploy on Cloudflare. Most of them ship with a CMS the client edits on their own, and every page gets measured before I call it done. Systems Analysis and Development student at FATEC.
+I design in Figma and build sites and web apps with **Next.js, React and TypeScript**, from the first layout to the deploy on Cloudflare. Most of them ship with a CMS the client edits on their own, and every page gets measured before I call it done. Systems Analysis and Development student at FATEC.
 
 Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
 
 ## Currently
 
+- Open to front-end roles: remote, or hybrid and on-site in Ribeirão Preto or Campinas (SP)
 - Running **[Span](https://span.dev.br)**, my web studio: sites, landing pages and web platforms for mid-size and large companies
 - Building the web platform and a custom CMS for **Pregiato Management**, a modeling agency (freelance)
 
@@ -16,7 +17,7 @@ Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
 <a href="https://abrahipe.org.br"><img src="assets/cards/abrahipe.svg" width="49%" alt="ABRAHIPE: Redesign for a nonprofit offering free equine therapy for 20 years. Static Astro, and the team edits copy and photos in Sanity."></a>
 <a href="https://loftelegance.com.br"><img src="assets/cards/loft.svg" width="49%" alt="Loft Elegance: Site for a builder of high-end lofts delivered turnkey in 90 days. Every section is editable in Sanity."></a>
 <a href="https://camuflagemdecicatriz.com.br"><img src="assets/cards/camila.svg" width="49%" alt="Dra. Camila S Capobianco: Single-page site for a scar camouflage clinic. Static Astro, and the client edits copy and photos in Sanity."></a>
-<a href="https://petsprimepublicidade.com.br"><img src="assets/cards/primepets.svg" width="49%" alt="Prime Pets: Casting platform for pet models with a public catalog, a sign-up flow for owners and an admin panel."></a>
+<a href="https://produtorapdepets.com.br"><img src="assets/cards/pdepet.svg" width="49%" alt="P de Pet: Casting platform for pet models with a public catalog, a sign-up flow for owners and an admin panel."></a>
 <a href="https://pregipets.com.br"><img src="assets/cards/pregipets.svg" width="49%" alt="Pregiato Pets: Pet modeling agency platform with a custom CMS, a dynamic catalog and an SEO-first blog."></a>
 <!-- /cards:client -->
 

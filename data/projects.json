@@ -29,9 +29,9 @@
       "tags": ["Astro", "TypeScript", "Tailwind", "Sanity"]
     },
     {
-      "id": "primepets",
-      "name": "Prime Pets",
-      "url": "https://petsprimepublicidade.com.br",
+      "id": "pdepet",
+      "name": "P de Pet",
+      "url": "https://produtorapdepets.com.br",
       "description": "Casting platform for pet models with a public catalog, a sign-up flow for owners and an admin panel.",
       "tags": ["Next.js", "Cloudflare D1", "R2", "Supabase Auth"]
     },
