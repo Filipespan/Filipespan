@@ -1,6 +1,6 @@
 <p><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end developer"></p>
 
-I design in Figma and build sites and web apps with **Next.js, React and TypeScript**, from the first layout to the deploy on Cloudflare. Most of them ship with a CMS the client edits on their own, and every page gets measured before I call it done. Systems Analysis and Development student at FATEC.
+I design in Figma and build sites and web apps with **Next.js, React and TypeScript**, hosted on Cloudflare. Most of them come with a CMS so the client can edit the content, and I test every page on Lighthouse before delivering. Systems Analysis and Development student at FATEC.
 
 Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
 
