@@ -1,4 +1,4 @@
-<p><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end developer"></p>
+<p><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end and full stack developer"></p>
 
 I design in Figma and build sites and web apps with **Next.js, React and TypeScript**, hosted on Cloudflare. Most of them come with a CMS so the client can edit the content, and I test every page on Lighthouse before delivering. Systems Analysis and Development student at FATEC.
 
@@ -6,7 +6,7 @@ Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
 
 ## Currently
 
-- Open to front-end roles: remote, or hybrid and on-site in Campinas (SP)
+- Open to front-end and full stack roles: remote, or hybrid and on-site in Campinas (SP)
 - Running **[Span](https://span.dev.br)**, my web studio: sites, landing pages and web platforms for mid-size and large companies
 - Building the web platform and a custom CMS for **Pregiato Management**, a modeling agency (freelance)
 

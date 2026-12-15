@@ -37,7 +37,7 @@ FADE_W = 0.35                     # parte do box que some no preto, da esquerda
 
 TEXT = {
     "name": "Filipe Spanghero",
-    "role": "Front-end developer",
+    "role": "Front-end and full stack developer",
     "line": "Fast sites and web apps with Next.js, React and TypeScript.",
 }
 FG, MUTED, FAINT = (237, 237, 237), (161, 161, 170), (134, 134, 143)
