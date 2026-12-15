@@ -6,7 +6,7 @@ Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
 
 ## Currently
 
-- Open to front-end roles: remote, or hybrid and on-site in Ribeirão Preto or Campinas (SP)
+- Open to front-end roles: remote, or hybrid and on-site in Campinas (SP)
 - Running **[Span](https://span.dev.br)**, my web studio: sites, landing pages and web platforms for mid-size and large companies
 - Building the web platform and a custom CMS for **Pregiato Management**, a modeling agency (freelance)
 
