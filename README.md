@@ -1,45 +1,26 @@
-<p><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end and full stack developer"></p>
+<p><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 850px)" srcset="assets/banner-narrow.avif"><img src="assets/banner.avif" width="100%" alt="Filipe Spanghero, front-end and full stack developer"></picture></p>
 
-I design in Figma and build sites and web apps with **Next.js, React and TypeScript**, hosted on Cloudflare. Most of them come with a CMS so the client can edit the content, and I test every page on Lighthouse before delivering. Systems Analysis and Development student at FATEC.
+I run [Span](https://span.dev.br), a web studio in Brazil where I design in Figma and build with Next.js, Astro and TypeScript on Cloudflare. I also make my own products and study Systems Analysis and Development at FATEC. I'm open to front-end and full stack roles: remote, or hybrid and on-site in Campinas (SP).
 
-Live portfolio at **[filipe.span.dev.br](https://filipe.span.dev.br)**
+Write to [filipe@span.dev.br](mailto:filipe@span.dev.br), find me on [LinkedIn](https://www.linkedin.com/in/filipespan/) or see my [portfolio](https://filipe.span.dev.br).
 
-## Currently
+## Products
 
-- Open to front-end and full stack roles: remote, or hybrid and on-site in Campinas (SP)
-- Running **[Span](https://span.dev.br)**, my web studio: sites, landing pages and web platforms for mid-size and large companies
-- Building the web platform and a custom CMS for **Pregiato Management**, a modeling agency (freelance)
+<p><a href="https://span.dev.br/apps"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 850px)" srcset="assets/products-narrow.svg"><img src="assets/products.svg" width="100%" alt="Three apps for online stores: Sacolinha, drawn as a carrier bag full of clothes; Span Trocas, as a price tag with a store credit code; and Regras de frete, as an airmail envelope."></picture></a></p>
+
+- **[Sacolinha](https://span.dev.br/apps/sacolinha)** holds a shopper's orders together and charges shipping once.
+- **[Span Trocas](https://span.dev.br/apps/troca-e-devolucao)** gives a store its own page for exchanges and returns.
+- **[Regras de frete](https://span.dev.br/apps/regras-de-frete)** lets a store set its shipping price by city, state or ZIP code.
+- **[Raio-X de Reembolsos](https://raiox.span.dev.br)** finds refunds a Mercado Livre seller can claim and writes each request.
+
+The first two are under review at the Nuvemshop app store, the third at Yampi's. Raio-X is online and free.
 
 ## Client work
 
-<!-- cards:client -->
-<a href="https://tuon.com.br"><img src="assets/cards/tuon.svg" width="49%" alt="Tuon Cosméticos: Landing page for a private-label cosmetics factory. Static Astro, edited in Sanity and deployed by GitHub Actions."></a>
-<a href="https://abrahipe.org.br"><img src="assets/cards/abrahipe.svg" width="49%" alt="ABRAHIPE: Redesign for a nonprofit offering free equine therapy for 20 years. Static Astro, and the team edits copy and photos in Sanity."></a>
-<a href="https://loftelegance.com.br"><img src="assets/cards/loft.svg" width="49%" alt="Loft Elegance: Site for a builder of high-end lofts delivered turnkey in 90 days. Every section is editable in Sanity."></a>
-<a href="https://camuflagemdecicatriz.com.br"><img src="assets/cards/camila.svg" width="49%" alt="Dra. Camila S Capobianco: Single-page site for a scar camouflage clinic. Static Astro, and the client edits copy and photos in Sanity."></a>
-<a href="https://produtorapdepets.com.br"><img src="assets/cards/pdepet.svg" width="49%" alt="P de Pet: Casting platform for pet models with a public catalog, a sign-up flow for owners and an admin panel."></a>
-<a href="https://pregipets.com.br"><img src="assets/cards/pregipets.svg" width="49%" alt="Pregiato Pets: Pet modeling agency platform with a custom CMS, a dynamic catalog and an SEO-first blog."></a>
-<!-- /cards:client -->
+<!-- cards -->
+<p><a href="https://tuon.com.br"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/cards/tuon-narrow.svg"><img src="assets/cards/tuon.svg" width="50%" alt="Tuon Cosméticos: landing page for a private-label cosmetics factory."></picture></a><a href="https://abrahipe.org.br"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/cards/abrahipe-narrow.svg"><img src="assets/cards/abrahipe.svg" width="50%" alt="ABRAHIPE: site for a nonprofit that has offered free equine therapy for 20 years."></picture></a><a href="https://produtorapdepets.com.br"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/cards/pdepet-narrow.svg"><img src="assets/cards/pdepet.svg" width="50%" alt="P de Pet: casting platform for pet models, with a public catalog, a sign-up flow for owners and an admin panel."></picture></a><a href="https://loftelegance.com.br"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/cards/loft-narrow.svg"><img src="assets/cards/loft.svg" width="50%" alt="Loft Elegance: site for a builder of high-end lofts delivered turnkey in 90 days."></picture></a></p>
+<!-- /cards -->
 
-## Open source
+The rest is in my [portfolio](https://filipe.span.dev.br). My open source projects are pinned below.
 
-<!-- cards:oss -->
-<a href="https://github.com/Filipespan/quire"><img src="assets/cards/quire.svg" width="49%" alt="quire: Headless CMS on Cloudflare Workers with a JSON API, cookie auth with roles, an admin panel and a public blog. 76 tests in the Workers runtime."></a>
-<a href="https://github.com/Filipespan/cable-ui"><img src="assets/cards/cable-ui.svg" width="49%" alt="cable-ui: Accessible React component library. 20 components, zero runtime dependencies, light and dark design tokens."></a>
-<a href="https://github.com/Filipespan/featherweight"><img src="assets/cards/featherweight.svg" width="49%" alt="featherweight: One landing page built twice, baseline and optimized, with the real Lighthouse deltas explained. 98 on mobile."></a>
-<a href="https://github.com/Filipespan/caliper"><img src="assets/cards/caliper.svg" width="49%" alt="caliper: Core Web Vitals audits on the PageSpeed Insights API, comparing up to four pages side by side. 94% test coverage."></a>
-<!-- /cards:oss -->
-
-## Activity
-
-<p><img src="assets/skyline.svg" width="100%" alt="My GitHub contributions over the last year, drawn as an isometric skyline"></p>
-
-## Stack
-
-[![Next.js, React, TypeScript, JavaScript, Tailwind, Astro, Angular, Node.js, HTML, CSS, Cloudflare, Workers, Supabase, Vitest and Git](https://skillicons.dev/icons?i=nextjs,react,ts,js,tailwind,astro,angular,nodejs,html,css,cloudflare,workers,supabase,vitest,git&theme=dark&perline=15)](https://filipe.span.dev.br)
-
-## Contact
-
-[filipe@span.dev.br](mailto:filipe@span.dev.br) &nbsp;&nbsp; [LinkedIn](https://www.linkedin.com/in/filipespan/) &nbsp;&nbsp; [filipe.span.dev.br](https://filipe.span.dev.br)
-
-<sub>🇧🇷 Falo português, fique à vontade.</sub>
+<sub>Falo português, fique à vontade.</sub>

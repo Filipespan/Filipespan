@@ -1,11 +1,11 @@
-"""Gera os cards dos projetos e os blocos de cards do README.
+"""Gera os cards dos sites de clientes e o bloco deles no README.
 
-O banner animado sai de scripts/banner.py.
+O banner sai de scripts/banner.py e o desenho dos apps, de scripts/products.py.
 
-    pip install fonttools brotli
+    pip install fonttools brotli pillow
     python scripts/build.py
 
-Projeto novo: acrescentar em data/projects.json, colocar o print em
+Trocar um card: mudar data/projects.json, colocar o print em
 assets/src/shots/<id>.webp (852x462) e rodar de novo.
 """
 
@@ -31,7 +31,6 @@ THEME = {
     "muted": "#a1a1aa",
     "faint": "#86868f",
     "line": "#27272a",
-    "bar": "#0f0f11",
 }
 
 
@@ -41,6 +40,7 @@ _metrics = {}
 
 
 def text_width(text, size, weight, tracking=0.0):
+    """Largura do texto em pixels; quem usa e o scripts/skyline.py."""
     if weight not in _metrics:
         font = instancer.instantiateVariableFont(TTFont(FONT), {"wght": weight})
         _metrics[weight] = (font.getBestCmap(), font["hmtx"].metrics, font["head"].unitsPerEm)
@@ -49,27 +49,18 @@ def text_width(text, size, weight, tracking=0.0):
     return units * size / upm + tracking * len(text)
 
 
-def wrap(text, size, weight, max_width):
-    lines, current = [], ""
-    for word in text.split():
-        attempt = f"{current} {word}".strip()
-        if current and text_width(attempt, size, weight) > max_width:
-            lines.append(current)
-            current = word
-        else:
-            current = attempt
-    if current:
-        lines.append(current)
-    return lines
+def font_face(text, path=FONT, family="PJS", at=None):
+    """@font-face com a fonte cortada so para os caracteres usados.
 
-
-def font_face(text):
-    """@font-face com a fonte variavel cortada so para os caracteres usados."""
+    Com at={"wght": 800}, a fonte sai parada naquele peso. Ha versao do WebKit
+    que ignora o peso da fonte variavel e desenha tudo fino.
+    """
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["kern", "liga", "calt"]
     options.name_IDs = []
-    font = TTFont(FONT)
+    font = instancer.instantiateVariableFont(TTFont(path), at) if at else TTFont(path)
+    weight = "normal" if at else "200 800"
     subsetter = subset.Subsetter(options)
     subsetter.populate(text="".join(sorted(set(text + " "))))
     subsetter.subset(font)
@@ -78,113 +69,115 @@ def font_face(text):
     font.save(buf)
     data = base64.b64encode(buf.getvalue()).decode()
     return (
-        "@font-face{font-family:'PJS';font-weight:200 800;"
+        f"@font-face{{font-family:'{family}';font-weight:{weight};"
         f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
     )
 
 
-def data_uri(path):
-    return "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
+def data_uri(path, width=None):
+    """O webp embutido; com width, reduzido antes."""
+    data = path.read_bytes()
+    if width:
+        from PIL import Image  # so aqui: o workflow do skyline nao instala o pillow
+
+        image = Image.open(path)
+        buf = io.BytesIO()
+        image.resize((width, round(image.height * width / image.width)), Image.LANCZOS).save(buf, "webp", quality=72, method=6)
+        data = buf.getvalue()
+    return "data:image/webp;base64," + base64.b64encode(data).decode()
 
 
 # ---------------------------------------------------------------- cards
 
-CARD_W = 600
-PAD = 12
-SHOT_W = CARD_W - PAD * 2
-SHOT_H = round(SHOT_W * 462 / 852)
-BAR_H = 30
-DESC_SIZE = 15
-DESC_LEAD = 22
-TEXT_X = 28
-TEXT_W = CARD_W - TEXT_X * 2
+# Medidas em pixels da tela. Cada card ocupa metade da linha, e o vao do meio
+# faz parte do proprio SVG: assim as bordas de fora alinham com o banner.
+WIDE = {"col": 423, "gap": 12, "shot": 190, "caption": 46, "radius": 11, "pad": 16, "image": None}
+NARROW = {"col": 179, "gap": 8, "shot": 80, "caption": 52, "radius": 8, "pad": 11, "image": 520}
+ROW_GAP = 6  # soma com o respiro que a linha de texto ja deixa
+
+# Celular e tablet em pe. A partir de 768 px o GitHub poe a coluna do perfil ao
+# lado e o README volta a ficar estreito.
+NARROW_CARDS = "(max-width: 640px), (min-width: 768px) and (max-width: 1011px)"
 
 
-def card_height(desc_lines):
-    # nome + descricao + linha das tags + respiro embaixo
-    return PAD + BAR_H + SHOT_H + 46 + 30 + (desc_lines - 1) * DESC_LEAD + 34 + 30
+def card(project, side, size, narrow):
+    t, s = THEME, size
+    width = s["col"] - s["gap"] / 2
+    height = s["shot"] + s["caption"]
+    x0 = 0 if side == "left" else s["gap"] / 2
+    name = escape(project["name"])
+    small = project["kind"] if narrow else f'{project["kind"]}, {project["stack"]}'
+    faces = font_face(project["name"], family="Bold", at={"wght": 700}) + font_face(small, family="Medium", at={"wght": 500})
+    shot = data_uri(SRC / "shots" / f"{project['id']}.webp", s["image"])
+    scale = width / 852
+    shot_y = -project.get("skip", 0) * scale  # pixels do print que ficam de fora, em cima
 
+    if narrow:
+        caption = (
+            f'<text x="{s["pad"]}" y="{s["shot"] + 22}" class="b" font-size="13.5" letter-spacing="-.2" fill="{t["fg"]}">{name}</text>'
+            f'<text x="{s["pad"]}" y="{s["shot"] + 39}" font-size="11.5" fill="{t["muted"]}">{escape(small)}</text>'
+        )
+    else:
+        y = s["shot"] + 29
+        caption = (
+            f'<text x="{s["pad"]}" y="{y}" class="b" font-size="16" letter-spacing="-.3" fill="{t["fg"]}">{name}</text>'
+            f'<text x="{width - s["pad"]}" y="{y}" font-size="13" text-anchor="end" fill="{t["muted"]}">{escape(small)}</text>'
+        )
 
-def card(project, desc_lines):
-    t = THEME
-    shown = project.get("shown") or project["url"].removeprefix("https://")
-    lines = wrap(project["description"], DESC_SIZE, 400, TEXT_W)
-    height = card_height(desc_lines)
-    tags = project["tags"]
-
-    all_text = project["name"] + shown + project["description"] + "".join(tags)
-    face = font_face(all_text)
-
-    shot = data_uri(SRC / "shots" / f"{project['id']}.webp")
-    frame_h = BAR_H + SHOT_H
-    y_name = PAD + frame_h + 46
-    y_desc = y_name + 30
-    y_tags = height - 30  # tags sempre no rodape, mesmo com menos linhas de texto
-
-    desc = "".join(
-        f'<tspan x="{TEXT_X}" dy="{0 if i == 0 else DESC_LEAD}">{escape(line)}</tspan>'
-        for i, line in enumerate(lines)
-    )
-    tag_parts, x = [], TEXT_X
-    for tag in tags:
-        tag_parts.append(f'<text x="{x:.1f}" y="{y_tags}" font-size="13" font-weight="500" fill="{t["faint"]}">{escape(tag)}</text>')
-        x += text_width(tag, 13, 500) + 20
-
-    url_w = text_width(shown, 12.5, 500)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_W} {height}" width="{CARD_W}" height="{height}" role="img" aria-labelledby="t">
-<title id="t">{escape(project["name"])}: {escape(project["description"])}</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s["col"]} {height + ROW_GAP}" width="{s["col"]}" height="{height + ROW_GAP}" role="img" aria-labelledby="t">
+<title id="t">{name}: {escape(project["description"])}</title>
 <style>
-{face}
-text{{font-family:{FAMILY}}}
+{faces}
+text{{font-family:Medium,'Segoe UI',system-ui,sans-serif}}
+.b{{font-family:Bold,'Segoe UI',system-ui,sans-serif}}
 </style>
-<defs><clipPath id="frame"><rect x="{PAD}" y="{PAD}" width="{SHOT_W}" height="{frame_h}" rx="10"/></clipPath></defs>
-<rect x=".5" y=".5" width="{CARD_W - 1}" height="{height - 1}" rx="16" fill="{t["bg"]}" stroke="{t["line"]}"/>
+<defs><clipPath id="frame"><rect width="{width}" height="{height}" rx="{s["radius"]}"/></clipPath></defs>
+<g transform="translate({x0} 0)">
 <g clip-path="url(#frame)">
-<rect x="{PAD}" y="{PAD}" width="{SHOT_W}" height="{frame_h}" fill="{t["bar"]}"/>
-<image href="{shot}" x="{PAD}" y="{PAD + BAR_H}" width="{SHOT_W}" height="{SHOT_H}" preserveAspectRatio="xMidYMin slice"/>
+<rect width="{width}" height="{height}" fill="{t["bg"]}"/>
+<image href="{shot}" y="{shot_y:.2f}" width="{width}" height="{462 * scale:.2f}"/>
+<rect y="{s["shot"]}" width="{width}" height="{s["caption"]}" fill="{t["bg"]}"/>
 </g>
-<rect x="{PAD + .5}" y="{PAD + .5}" width="{SHOT_W - 1}" height="{frame_h - 1}" rx="9.5" fill="none" stroke="{t["line"]}"/>
-<text x="{CARD_W / 2 - url_w / 2:.1f}" y="{PAD + 20}" font-size="12.5" font-weight="500" fill="{t["faint"]}">{escape(shown)}</text>
-<text x="{TEXT_X}" y="{y_name}" font-size="22" font-weight="700" letter-spacing="-.4" fill="{t["fg"]}">{escape(project["name"])}</text>
-<text y="{y_desc}" font-size="{DESC_SIZE}" font-weight="400" fill="{t["muted"]}">{desc}</text>
-{"".join(tag_parts)}
+<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{s["radius"] - .5}" fill="none" stroke="#8b8b93" stroke-opacity=".32"/>
+{caption}
+</g>
 </svg>
 """
 
 
 # ---------------------------------------------------------------- README
 
-def picture(project, folder="assets/cards"):
+def picture(project):
     alt = escape(f'{project["name"]}: {project["description"]}', quote=True)
-    return f'<a href="{project["url"]}"><img src="{folder}/{project["id"]}.svg" width="49%" alt="{alt}"></a>'
+    path = f'assets/cards/{project["id"]}'
+    return (
+        f'<a href="{project["url"]}"><picture><source media="{NARROW_CARDS}" srcset="{path}-narrow.svg">'
+        f'<img src="{path}.svg" width="50%" alt="{alt}"></picture></a>'
+    )
 
 
-def update_readme(groups):
+def update_readme(projects):
     path = ROOT / "README.md"
     readme = path.read_text(encoding="utf-8")
-    for key, projects in groups.items():
-        block = "\n".join(picture(p) for p in projects)
-        pattern = re.compile(rf"(<!-- cards:{key} -->).*?(<!-- /cards:{key} -->)", re.S)
-        if not pattern.search(readme):
-            raise SystemExit(f"README.md sem os marcadores <!-- cards:{key} -->")
-        readme = pattern.sub(lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", readme)
-    path.write_text(readme, encoding="utf-8")
+    # sem quebra de linha entre os cards: um espaco ali derruba o segundo para a linha de baixo
+    block = "<p>" + "".join(picture(p) for p in projects) + "</p>"
+    pattern = re.compile(r"(<!-- cards -->).*?(<!-- /cards -->)", re.S)
+    if not pattern.search(readme):
+        raise SystemExit("README.md sem os marcadores <!-- cards -->")
+    path.write_text(pattern.sub(lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}", readme), encoding="utf-8", newline="\n")
 
 
 def main():
-    data = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
-    every = data["client"] + data["oss"]
-
-    # Todos os cards com a mesma altura, para as linhas do grid alinharem.
-    desc_lines = max(len(wrap(p["description"], DESC_SIZE, 400, TEXT_W)) for p in every)
+    projects = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
     cards = ROOT / "assets" / "cards"
     cards.mkdir(exist_ok=True)
-    for project in every:
-        out = cards / f"{project['id']}.svg"
-        out.write_text(card(project, desc_lines), encoding="utf-8")
-        print(f"cards/{project['id']}: {out.stat().st_size // 1024} KB")
-
-    update_readme(data)
+    for i, project in enumerate(projects):
+        side = "right" if i % 2 else "left"
+        for suffix, size in (("", WIDE), ("-narrow", NARROW)):
+            out = cards / f"{project['id']}{suffix}.svg"
+            out.write_text(card(project, side, size, bool(suffix)), encoding="utf-8", newline="\n")
+            print(f"cards/{out.name}: {out.stat().st_size // 1024} KB")
+    update_readme(projects)
 
 
 if __name__ == "__main__":
